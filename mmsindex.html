@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMS WASHING Booking</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:450px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+h2{
+text-align:center;
+color:#0d47a1;
+}
+
+input,select,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:16px;
+box-sizing:border-box;
+}
+
+button{
+background:#25D366;
+color:white;
+border:none;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+}
+
+button:hover{
+background:#128C7E;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>MMS WASHING <br>AND<br> INSTANT STEAM IRONING</h2>
+
+<input type="text" id="name" placeholder="Customer Name">
+
+<input type="tel" id="mobile" placeholder="Mobile Number">
+
+<input type="text" id="address" placeholder="Address">
+
+<input type="text" id="city" placeholder="City">
+
+<input type="number" id="clothes" placeholder="Number of Clothes">
+
+<select id="service">
+<option>Washing</option>
+<option>Instant Steam Ironing</option>
+<option>Both</option>
+</select>
+
+<button onclick="bookNow()">Book Now</button>
+
+</div>
+
+<script>
+
+function bookNow(){
+
+let name=document.getElementById("name").value.trim();
+let mobile=document.getElementById("mobile").value.trim();
+let address=document.getElementById("address").value.trim();
+let city=document.getElementById("city").value.trim();
+let clothes=document.getElementById("clothes").value.trim();
+let service=document.getElementById("service").value;
+
+if(name==""){
+alert("Enter Customer Name");
+return;
+}
+
+if(!/^[0-9]{10}$/.test(mobile)){
+alert("Enter Valid 10 Digit Mobile Number");
+return;
+}
+
+if(address==""){
+alert("Enter Address");
+return;
+}
+
+if(city.toLowerCase()!="trichy"){
+alert("Service Available Only In Trichy");
+return;
+}
+
+if(Number(clothes)<20){
+alert("Minimum 20 Clothes Required");
+return;
+}
+
+let message=
+`🧺 New Booking Request
+
+Customer Name: ${name}
+
+Mobile Number: ${mobile}
+
+Address: ${address}
+
+City: ${city}
+
+Number Of Clothes: ${clothes}
+
+Service: ${service}`;
+
+let url="https://wa.me/919894649211?text="+encodeURIComponent(message);
+
+window.open(url,"_blank");
+
+}
+
+</script>
+
+</body>
+</html>
